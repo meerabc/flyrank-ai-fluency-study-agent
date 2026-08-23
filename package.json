@@ -1,0 +1,29 @@
+{
+  "name": "flyrank-ai-fluency-study-agent",
+  "version": "1.0.0",
+  "description": "A CLI study agent that ingests course material, generates quiz questions, and tracks weak spots over time",
+  "main": "src/cli.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meerabc/flyrank-ai-fluency-study-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/meerabc/flyrank-ai-fluency-study-agent/issues"
+  },
+  "homepage": "https://github.com/meerabc/flyrank-ai-fluency-study-agent#readme",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "better-sqlite3": "^13.0.3",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "pdf-parse": "^2.4.5",
+    "pptx-content-extractor": "^1.0.3"
+  }
+}
