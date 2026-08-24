@@ -72,6 +72,25 @@ deviation because the original spec named Claude API explicitly.
   is a real lesson: published free tier limits vary by account and change
   often, the only reliable way to know the real limit is to hit it and read the
   actual error.
+- AI's first extraction prompt asked Gemini to identify "the core teachable
+  concept" without specifying how much detail to preserve. Testing against the
+  real slide 21 (the left recursion example) showed the extraction was
+  technically correct but too vague, it described that a transformation rule
+  existed without stating what the rule actually said. This was caught by
+  manually comparing the extraction against the real slide content, not by
+  any automated check. Fixed by explicitly instructing the prompt to state
+  rule content completely rather than just acknowledge a rule exists.
+- A related design decision came up during that same fix: the corrected
+  extraction naturally uses LaTeX notation for mathematical content (for
+  example `$A \rightarrow A\alpha \mid \beta$`), which renders as literal text
+  in a plain terminal rather than as proper mathematical notation. Considered
+  forcing plain word descriptions instead, but rejected that after testing,
+  since plain wording made complex formulas harder to read, not easier.
+  Considered building a minimal HTML rendering surface instead, but decided
+  against it for this assignment's scope, a CLI is enough to prove the agent's
+  core logic works, and formatted rendering is a reasonable thing to add later
+  if this becomes a web-facing tool. Documented as a known limitation rather
+  than solved, a genuine scope decision, not an oversight.
 
 ## Where I made the call over AI's default assumption
 
