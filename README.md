@@ -131,10 +131,13 @@ lecture):
 - Quiz answers are self graded by typing y/n rather than automatically checked,
   since these are open ended questions where correct answers can be phrased
   many ways. This relies on honest self assessment.
-- Gemini's free tier has real rate limits that shifted during development, the
-  agent currently paces requests 3 seconds apart to stay under a 15 requests
-  per minute cap, which makes processing a large file take a couple of minutes.
-  See `BUILDLOG.md` for the full story of the limits actually hit.
+- Processing speed is slow by design. The `learn` command paces requests 3
+  seconds apart to stay under Gemini's free tier rate limit (15 requests per
+  minute), and each slide costs 2 requests, extraction plus question
+  generation. A file with many slides can take several minutes to fully
+  process. This is a deliberate tradeoff for staying on the free tier rather
+  than a performance bug, see `BUILDLOG.md` for the rate limits actually hit
+  during development.
 - Extracted concepts preserve mathematical notation as written by Gemini
   (often LaTeX, for example `$A \rightarrow A\alpha \mid \beta$`), which
   displays as literal text in the terminal rather than rendered notation. This
