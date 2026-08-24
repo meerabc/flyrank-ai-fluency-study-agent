@@ -6,9 +6,12 @@ const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
 const EXTRACTION_PROMPT = `You are analyzing one slide or page from study material.
 Identify the core teachable concept, ignoring filler like slide numbers, headers,
 or decorative elements. If there is not enough content to identify a real concept,
-say so honestly instead of guessing. Respond in this exact format:
+say so honestly instead of guessing. Be specific: if the slide shows a rule,
+formula, or transformation, state what it actually says completely, do not just
+describe that a rule exists without giving its content. Respond in this exact
+format:
 
-CONCEPT: <the core concept in one or two sentences, or "insufficient content">
+CONCEPT: <the core concept, specific and complete, in one or two sentences>
 CONFIDENCE: <high, medium, or low>`;
 
 function base64ToImagePart(dataUrl) {
