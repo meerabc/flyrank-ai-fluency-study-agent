@@ -50,4 +50,29 @@ async function extractConcept({ text, images = [] }) {
   };
 }
 
-module.exports = { extractConcept };
+const QUESTION_PROMPT = `Given this concept from study material, write one quiz question
+that tests real understanding, not just recall of exact wording. Mix it up between
+recall style and applied style depending on what fits the concept. Respond in this
+exact format:
+
+QUESTION: <the question>
+ANSWER: <the correct answer, concise>
+TYPE: <recall or applied>`;
+
+async function generateQuestion({ concept }) {
+  const prompt = `${QUESTION_PROMPT}\n\nConcept: "${concept}"`;
+  const result = await model.generateContent(prompt);
+  const responseText = result.response.text();
+
+  const questionMatch = responseText.match(/QUESTION:\s*(.+)/);
+  const answerMatch = responseText.match(/ANSWER:\s*(.+)/);
+  const typeMatch = responseText.match(/TYPE:\s*(\w+)/i);
+
+  return {
+    question: questionMatch ? questionMatch[1].trim() : null,
+    answer: answerMatch ? answerMatch[1].trim() : null,
+    type: typeMatch ? typeMatch[1].toLowerCase() : 'recall',
+  };
+}
+
+module.exports = { extractConcept, generateQuestion };
