@@ -40,6 +40,7 @@ async function ingestPptx(filePath) {
         text: slide.text,
         hasImages: slide.mediaNames.length > 0,
         imageCount: slide.mediaNames.length,
+        mediaNames: slide.mediaNames,
       };
     });
 
